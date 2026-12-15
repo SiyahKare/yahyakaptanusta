@@ -14,3 +14,11 @@ Tablolar ilk istekte kendiliğinden oluşur.
 Node 20.9+ ve Postgres kur, `.env.example` dosyasını `.env.local` olarak doldur, sonra
 `npm ci && npm run build && npm start` (port 3000). Önüne HTTPS için Nginx ya da Caddy koy;
 panel şifresi HTTPS olmadan açık gider.
+
+## Hizmet sayfaları
+Metinler `lib/hizmetler.ts` içinde. Sayfalar: `/boya`, `/tesisat`, `/elektrik`, `/cilingir`, `/esya-tasima`.
+
+`public/gorsel/` altındakiler temsili çizimdir. Gerçek iş fotoğraflarını (müşteri izniyle; yüz, plaka ve adres görünmeden)
+`public/foto/<sayfa>/` klasörüne koy; sonraki yayında "Yaptığımız işlerden" galerisi açılır.
+
+Yayında `SITE_URL` değişkenini alan adınla tanımla, sonra Search Console'a `/sitemap.xml` gönder.
