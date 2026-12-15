@@ -5,9 +5,15 @@ const ILCELER = "İzmit Gebze Darıca Çayırova Dilovası Körfez Derince Gölc
 
 export default function TalepFormu({ hizmet }: { hizmet: string }) {
   const [durum, setDurum] = useState<"bos" | "gidiyor" | "tamam" | "hata">("bos");
+  const [mesaj, setMesaj] = useState("");
   async function gonder(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const veri = Object.fromEntries(new FormData(e.currentTarget));
+    // Statik yayında (GitHub Pages) sunucu yok: talep Telegram mesajı olarak hazırlanır
+    if (process.env.NEXT_PUBLIC_STATIK === "1") {
+      setMesaj(`İŞ TALEBİ\nHizmet: ${hizmet}\nİlçe: ${veri.ilce}\nDetay: ${veri.detay || "-"}\nAd: ${veri.ad}\nTelefon: ${veri.tel}`);
+      return;
+    }
     setDurum("gidiyor");
     try {
       const r = await fetch("/api/talep", {
@@ -17,6 +23,13 @@ export default function TalepFormu({ hizmet }: { hizmet: string }) {
       setDurum(r.ok ? "tamam" : "hata");
     } catch { setDurum("hata"); }
   }
+  if (mesaj) return (
+    <div role="status" className="kutu">
+      <p>Henüz gönderilmedi. Telegram&apos;da açıp gönder.</p>
+      <p style={{ whiteSpace: "pre-wrap" }}>{mesaj}</p>
+      <a className="cta" href={`https://t.me/SiyahKare?text=${encodeURIComponent(mesaj)}`}>Telegram&apos;da aç</a>
+    </div>
+  );
   if (durum === "tamam") return <p role="status" className="kutu">Talebin bize ulaştı, seni arayacağız.</p>;
   return (
     <form onSubmit={gonder} className="kutu">
@@ -25,7 +38,7 @@ export default function TalepFormu({ hizmet }: { hizmet: string }) {
       <label>Telefon<input name="tel" type="tel" required autoComplete="tel" pattern="(\D*\d){10,}\D*" title="En az 10 rakam" /></label>
       <label>İşi kısaca yaz<textarea name="detay" rows={3} /></label>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="tuzak" />
-      <small>Bilgilerin talebini karşılamak için kaydedilir ve işi yapacak ustayla paylaşılır.</small>
+      <small>Bilgilerin yalnızca talebini karşılamak için kullanılır ve işi yapacak ustayla paylaşılır.</small>
       <button disabled={durum === "gidiyor"}>Talebimi gönder</button>
       {durum === "hata" && <p role="alert">Talep gönderilemedi. Telegram&apos;dan <a href="https://t.me/SiyahKare">@SiyahKare</a> hesabına yaz.</p>}
     </form>

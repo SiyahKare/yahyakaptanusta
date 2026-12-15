@@ -9,3 +9,10 @@ dl>div{border-top:1px solid #8885;padding:10px 0}dt{font-weight:700}dd{margin:0}
 .kutu label{display:grid;gap:4px;font-weight:600}.kutu input,.kutu select,.kutu textarea{font:inherit;padding:10px}
 .tuzak{position:absolute;left:-9999px}
 .galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.galeri img{aspect-ratio:4/3;object-fit:cover}
+.ust{background:linear-gradient(160deg,#1c4fb4,#0b1f55);color:#fff;border-radius:14px;padding:14px;box-shadow:0 16px 30px -18px #0b1f55}
+.sayfa .ust a{color:#fff;text-decoration:none}.logo{font-weight:800;font-size:1.3rem}
+.ust nav{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.ust nav a{flex:none;padding:6px 12px;border-radius:99px;background:#ffffff1f;font-weight:600}
+.ust nav a[aria-current]{background:#fff;color:#101a33!important}
+.sayfa img{box-shadow:0 22px 36px -20px #0b1f55}dl>div,.sayfa details,.kutu{box-shadow:0 12px 26px -18px #10204066}
+dl>div{border:1px solid #8884;border-radius:10px;padding:12px 14px;margin-bottom:8px}.sayfa details{border:1px solid #8884;border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.sayfa footer{margin:32px 0 8px;border-top:1px solid #8885;padding-top:12px}

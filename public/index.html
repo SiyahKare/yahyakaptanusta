@@ -9,6 +9,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"YahyaKaptanUsta","areaServed":["Yahya Kaptan, İzmit","İzmit","Kocaeli"]}</script>
 <meta name="claude:search" content="YahyaKaptanUsta, Kocaeli için sade bir usta bulma sitesi taslağı. Boya, tesisat, elektrik, temizlik, taşıma gibi işler ya da listede olmayan bir iş için talep formu doldurulup Telegram mesajı olarak hazırlanır. Armut benzeri hizmet pazaryeri.">
 <style>
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(font/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2018-201D,U+2022,U+2026}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(font/barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(font/barlow-condensed-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2018-201D,U+2022,U+2026}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(font/barlow-condensed-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(font/barlow-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2018-201D,U+2022,U+2026}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(font/barlow-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(font/barlow-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2018-201D,U+2022,U+2026}
+@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(font/barlow-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
 /* düzen: mavi sokak tabelası hero -> iş grupları -> talep formu -> taşıma -> nasıl -> usta ROI -> SSS -> son CTA */
 :root{--bg:#f3f5f9;--card:#fff;--ink:#101a33;--mute:#55607a;--line:#d3d9e6;--acc:#1746a2;--on:#fff;--soft:#e4ebfa;--plate:#1746a2;--cta:#ff7a1a;--ctaink:#1d0f00;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--card:#151c2e;--ink:#edf1fb;--mute:#a2acc6;--line:#2b3550;--acc:#8db0ff;--on:#08132e;--soft:#1c2845;--plate:#173672;color-scheme:dark}}
@@ -36,8 +44,8 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 14px}h3{font-size:1.35rem;margi
 .yorumlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.yorum{background:var(--card);border-radius:14px;padding:18px;margin:0}.yorum .yildiz{color:#f59300;letter-spacing:2px;margin:8px 0}
 .ana.ikinci{background:none;color:inherit;border:2px solid currentColor}
 .indirim{margin-top:18px;border:2px dashed #ffd9a8;border-radius:10px;padding:10px 14px;background:#00000026}.indirim b{color:#ffd9a8}.indirim p{font-size:1rem;margin:0}
+.menu{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px}.menu a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff44}.menu a:hover{background:#ffffff38}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <style>.hero{background:var(--plate);color:#fff;padding:16px 0 40px}.ust{display:flex;justify-content:space-between;align-items:center;gap:8px}.logo{font-size:1.5rem}
@@ -47,6 +55,7 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 14px}h3{font-size:1.35rem;margi
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}</style>
 <header class="hero"><div class="wrap">
 <div class="ust"><div class="logo">YahyaKaptanUsta</div><a href="#talep" data-is="" style="color:#fff;font-weight:600">Talep gönder</a></div>
+<nav class="menu" aria-label="Hizmetler"><a href="/boya">Boya</a><a href="/tesisat">Tesisat</a><a href="/elektrik">Elektrik</a><a href="/cilingir">Çilingir</a><a href="/esya-tasima">Nakliye</a></nav>
 <div class="sahne"><div class="tabela"><h1>Yahya Kaptan’da usta mı lazım?</h1>
 <p>Boya, tesisat, elektrik, tadilat, eşya taşıma. İşini yaz, anlaşmalı ustamızı yönlendirelim.</p>
 <div class="cta"><a class="ana" href="#talep" data-is="">Ücretsiz talep gönder</a><a class="ana ikinci" href="#tasimacilik" >Eşya taşıtacağım</a></div>

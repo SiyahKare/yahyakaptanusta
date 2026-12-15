@@ -8,6 +8,8 @@ import { SITE_URL } from "@/lib/site";
 import TalepFormu from "@/components/TalepFormu";
 import "../hizmet.css";
 
+const TABAN = process.env.NEXT_PUBLIC_TABAN ?? "";
+
 export const dynamicParams = false;
 export const generateStaticParams = () => HIZMETLER.map((h) => ({ slug: h.slug }));
 type Props = { params: Promise<{ slug: string }> };
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function fotolar(slug: string): string[] {
   const klasor = path.join(process.cwd(), "public", "foto", slug);
   if (!existsSync(klasor)) return [];
-  return readdirSync(klasor).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).map((f) => `/foto/${slug}/${encodeURIComponent(f)}`);
+  return readdirSync(klasor).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).map((f) => `${TABAN}/foto/${slug}/${encodeURIComponent(f)}`);
 }
 
 export default async function HizmetSayfasi({ params }: Props) {
@@ -43,12 +45,15 @@ export default async function HizmetSayfasi({ params }: Props) {
   return (
     <main className="sayfa">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(sema).replace(/</g, "\\u003c") }} />
-      <nav><Link href="/">YahyaKaptanUsta</Link> › {h.ad}</nav>
+      <header className="ust">
+        <a href={`${TABAN}/`} className="logo">YahyaKaptanUsta</a>
+        <nav aria-label="Hizmetler">{HIZMETLER.map((x) => <Link key={x.slug} href={`/${x.slug}`} aria-current={x.slug === h.slug ? "page" : undefined}>{x.ad}</Link>)}</nav>
+      </header>
       <h1>{h.baslik}</h1>
       <p>{h.giris}</p>
       <p><a className="cta" href="#talep">Talep bırak</a></p>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/gorsel/${h.slug}.svg`} alt={`${h.ad} hizmetini anlatan temsili çizim`} width={640} height={300} />
+      <img src={`${TABAN}/gorsel/${h.slug}.svg`} alt={`${h.ad} hizmetini anlatan temsili çizim`} width={640} height={300} />
       <h2>Hangi işlere bakıyoruz?</h2>
       <ul>{h.isler.map((i) => <li key={i}>{i}</li>)}</ul>
       <h2>Fiyatı ne etkiler?</h2>
@@ -69,6 +74,7 @@ export default async function HizmetSayfasi({ params }: Props) {
       <TalepFormu hizmet={h.ad} />
       <h2>Diğer hizmetler</h2>
       <ul>{HIZMETLER.filter((x) => x.slug !== h.slug).map((x) => <li key={x.slug}><Link href={`/${x.slug}`}>{x.baslik}</Link></li>)}</ul>
+      <footer><a href={`${TABAN}/`}>Ana sayfa</a> · <a href="#talep">Talep bırak</a> · <a href="https://t.me/SiyahKare">Telegram</a></footer>
     </main>
   );
 }

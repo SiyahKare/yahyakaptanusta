@@ -22,3 +22,8 @@ Metinler `lib/hizmetler.ts` içinde. Sayfalar: `/boya`, `/tesisat`, `/elektrik`,
 `public/foto/<sayfa>/` klasörüne koy; sonraki yayında "Yaptığımız işlerden" galerisi açılır.
 
 Yayında `SITE_URL` değişkenini alan adınla tanımla, sonra Search Console'a `/sitemap.xml` gönder.
+
+## GitHub Pages (statik sürüm)
+
+`python3 scripts/pages.py` komutu `out-pages/` klasörünü üretir; bu klasör `gh-pages` dalına gönderilir.
+Statik sürümde CRM ve API yoktur, talep Telegram mesajı olarak hazırlanır. Usta anlaşmaları yapılınca betikte `ANLASMA_VAR = True` yap.
