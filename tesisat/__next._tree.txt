@@ -1,0 +1,6 @@
+:HL["/yahyakaptanusta/_next/static/chunks/2gnif52imr3zf.css","style"]
+:HL["/yahyakaptanusta/gorsel/tesisat.svg","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"tesisat","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"(hizmet)","h":262240,"c":"$Q2"}]]
+0:{"b":"Mnh0RmhRgfnqfUxbh2gg8","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
