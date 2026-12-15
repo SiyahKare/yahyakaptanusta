@@ -1,5 +1,9 @@
 # YahyaKaptanUsta
 
+Usta bulma ve eşya taşıma sitesi; kendi talep formu ve CRM paneliyle.
+
+> Bir [SiyahKare](https://siyahkare.com) ürünü · Durum: geliştiriliyor · [Ürün sayfası](https://siyahkare.com/#/products/yahyakaptanusta)
+
 Site (`public/index.html`), talep API'si (`/api/talep`) ve CRM paneli (`/admin`, kullanıcı adı `admin`).
 
 ## Vercel
