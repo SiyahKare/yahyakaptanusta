@@ -7,6 +7,7 @@ import { HIZMETLER } from "@/lib/hizmetler";
 import { SITE_URL } from "@/lib/site";
 import TalepFormu from "@/components/TalepFormu";
 import "../hizmet.css";
+import { WHATSAPP } from "@/lib/site";
 
 const TABAN = process.env.NEXT_PUBLIC_TABAN ?? "";
 
@@ -47,7 +48,7 @@ export default async function HizmetSayfasi({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(sema).replace(/</g, "\\u003c") }} />
       <header className="ust">
         <a href={`${TABAN}/`} className="logo">YahyaKaptanUsta</a>
-        <nav aria-label="Hizmetler">{HIZMETLER.map((x) => <Link key={x.slug} href={`/${x.slug}`} aria-current={x.slug === h.slug ? "page" : undefined}>{x.ad}</Link>)}</nav>
+        <nav aria-label="Hizmetler"><a className="wa" href={`https://wa.me/${WHATSAPP}`}>WhatsApp</a>{HIZMETLER.map((x) => <Link key={x.slug} href={`/${x.slug}`} aria-current={x.slug === h.slug ? "page" : undefined}>{x.ad}</Link>)}</nav>
       </header>
       <h1>{h.baslik}</h1>
       <p>{h.giris}</p>
@@ -74,7 +75,7 @@ export default async function HizmetSayfasi({ params }: Props) {
       <TalepFormu hizmet={h.ad} />
       <h2>Diğer hizmetler</h2>
       <ul>{HIZMETLER.filter((x) => x.slug !== h.slug).map((x) => <li key={x.slug}><Link href={`/${x.slug}`}>{x.baslik}</Link></li>)}</ul>
-      <footer><a href={`${TABAN}/`}>Ana sayfa</a> · <a href="#talep">Talep bırak</a> · <a href="https://t.me/SiyahKare">Telegram</a></footer>
+      <footer><a href={`${TABAN}/`}>Ana sayfa</a> · <a href="#talep">Talep bırak</a> · <a href={`https://wa.me/${WHATSAPP}`}>WhatsApp</a> · <a href={`tel:+${WHATSAPP}`}>0532 556 64 96</a></footer>
     </main>
   );
 }

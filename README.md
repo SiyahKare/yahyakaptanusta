@@ -26,4 +26,4 @@ Yayında `SITE_URL` değişkenini alan adınla tanımla, sonra Search Console'a 
 ## GitHub Pages (statik sürüm)
 
 `python3 scripts/pages.py` komutu `out-pages/` klasörünü üretir; bu klasör `gh-pages` dalına gönderilir.
-Statik sürümde CRM ve API yoktur, talep Telegram mesajı olarak hazırlanır. Usta anlaşmaları yapılınca betikte `ANLASMA_VAR = True` yap.
+Statik sürümde CRM ve API yoktur, talep WhatsApp mesajı olarak hazırlanır. Usta anlaşmaları yapılınca betikte `ANLASMA_VAR = True` yap.

@@ -41,7 +41,7 @@ for slug in ["boya", "tesisat", "elektrik", "cilingir", "esya-tasima"]:
     s = s.replace(f'href="/{slug}"', f'href="{TABAN}/{slug}/"')
 # sunucu yok: kayıt denemesi yapılmaz
 bas, son = s.index(" const dugme="), s.index(' $("sonuc").hidden=false;$("kopya")')
-s = s[:bas] + ' document.querySelector("#sonuc .mute").textContent="Henüz gönderilmedi. Aşağıdaki mesajı Telegram\'dan bize gönder.";\n' + s[son:]
+s = s[:bas] + ' document.querySelector("#sonuc .mute").textContent="Henüz gönderilmedi. Aşağıdaki mesajı WhatsApp\'tan bize gönder.";\n' + s[son:]
 s = s.replace("Talebimi gönder</button>", "Mesajımı hazırla</button>").replace("Talebin bize düşer.", "Mesajın hazırlanır.")
 s = s.replace("<h3>Biz arayalım</h3>", "<h3>Gönder, biz arayalım</h3>").replace("Bilgilerin kayıt altına alınır,", "Mesajı sen gönderirsin; bilgilerin")
 s = s.replace("Bilgilerin talebini karşılamak için kaydedilir", "Bilgilerin talebini karşılamak için kullanılır")
