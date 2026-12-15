@@ -46,7 +46,7 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 14px}h3{font-size:1.35rem;margi
 .yorumlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.yorum{background:var(--card);border-radius:14px;padding:18px;margin:0}.yorum .yildiz{color:#f59300;letter-spacing:2px;margin:8px 0}
 .ana.ikinci{background:none;color:inherit;border:2px solid currentColor}
 .indirim{margin-top:18px;border:2px dashed #ffd9a8;border-radius:10px;padding:10px 14px;background:#00000026}.indirim b{color:#ffd9a8}.indirim p{font-size:1rem;margin:0}
-.menu{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px}.menu a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff44}.menu a:hover{background:#ffffff38}
+.menu{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px}.menu a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff44}.menu a:hover{background:#ffffff38}.menu a.wa{background:#0b6b4f;border-color:#35c28f}
 </style>
 </head>
 <body>
@@ -57,7 +57,7 @@ h2{font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 14px}h3{font-size:1.35rem;margi
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}</style>
 <header class="hero"><div class="wrap">
 <div class="ust"><div class="logo">YahyaKaptanUsta</div><a href="#talep" data-is="" style="color:#fff;font-weight:600">Talep gönder</a></div>
-<nav class="menu" aria-label="Hizmetler"><a href="/yahyakaptanusta/boya/">Boya</a><a href="/yahyakaptanusta/tesisat/">Tesisat</a><a href="/yahyakaptanusta/elektrik/">Elektrik</a><a href="/yahyakaptanusta/cilingir/">Çilingir</a><a href="/yahyakaptanusta/esya-tasima/">Nakliye</a></nav>
+<nav class="menu" aria-label="Hizmetler"><a class="wa" href="https://wa.me/905325566496">WhatsApp</a><a href="/yahyakaptanusta/boya/">Boya</a><a href="/yahyakaptanusta/tesisat/">Tesisat</a><a href="/yahyakaptanusta/elektrik/">Elektrik</a><a href="/yahyakaptanusta/cilingir/">Çilingir</a><a href="/yahyakaptanusta/esya-tasima/">Nakliye</a></nav>
 <div class="sahne"><div class="tabela"><h1>Yahya Kaptan’da usta mı lazım?</h1>
 <p>Boya, tesisat, elektrik, tadilat, eşya taşıma. İşini yaz, uygun ustayı yönlendirelim.</p>
 <div class="cta"><a class="ana" href="#talep" data-is="">Ücretsiz talep gönder</a><a class="ana ikinci" href="#tasimacilik" >Eşya taşıtacağım</a></div>
@@ -117,9 +117,9 @@ input,select,textarea{font:400 16px Figtree,sans-serif;color:var(--ink);backgrou
 <style>#sonuc{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}#metin{white-space:pre-wrap;overflow-wrap:anywhere}
 #sonuc .iki{margin-top:8px}</style>
 <section id="sonuc" hidden aria-live="polite">
-<p class="mute">Henüz gönderilmedi. Telegram'da aç ve gönder, ya da kopyalayıp @SiyahKare'ye yolla.</p>
+<p class="mute">Henüz gönderilmedi. WhatsApp'ta aç ve gönder, ya da kopyalayıp +90 532 556 64 96 numarasına yolla.</p>
 <p id="metin"></p>
-<div class="iki"><a class="ana" id="tg" target="_blank" rel="noopener">Telegram'da aç</a><button type="button" class="ana ikinci" id="kopya">Kopyala</button></div>
+<div class="iki"><a class="ana" id="tg" target="_blank" rel="noopener">WhatsApp'tan gönder</a><button type="button" class="ana ikinci" id="kopya">Kopyala</button></div>
 </section>
 
 </div></section>
@@ -143,7 +143,7 @@ input,select,textarea{font:400 16px Figtree,sans-serif;color:var(--ink);backgrou
 <style>.son{text-align:center;padding:52px 0 24px}footer{border-top:1px solid var(--line);padding:16px 0;font-size:14px}
 .yapiskan{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center}.yapiskan a{width:100%;max-width:420px;padding:12px}</style>
 <section class="son"><h2>Ertelediğin o işi bugün yaz.</h2><a class="ana" href="#talep" data-is="">Talep gönder</a></section>
-<footer class="mute">YahyaKaptanUsta · İzmit, Kocaeli · Telegram @SiyahKare</footer>
+<footer class="mute">YahyaKaptanUsta · İzmit, Kocaeli · <a href="https://wa.me/905325566496">WhatsApp</a> · <a href="tel:+905325566496">0532 556 64 96</a></footer>
 </main>
 <div class="yapiskan"><a class="ana" href="#talep" data-is="">Ücretsiz talep gönder</a></div>
 <script>
@@ -186,17 +186,16 @@ $("form").addEventListener("submit",async e=>{
  if(tasimaMi())s.push("Nereden: "+(v("nereden")||"-"),"Nereye: "+(v("nereye")||"-"),"Ev: "+v("oda"),"Asansör: "+v("asansor"));
  s.push("Detay: "+(v("detay")||"-"),"Ad: "+v("ad"),"Telefon: "+v("tel"));
  const m=s.join("\n");$("metin").textContent=m;$("tg").href=(WHATSAPP?"https://wa.me/"+WHATSAPP:"https://t.me/SiyahKare")+"?text="+encodeURIComponent(m);
- document.querySelector("#sonuc .mute").textContent="Henüz gönderilmedi. Aşağıdaki mesajı Telegram'dan bize gönder.";
+ document.querySelector("#sonuc .mute").textContent="Henüz gönderilmedi. Aşağıdaki mesajı WhatsApp'tan bize gönder.";
  $("sonuc").hidden=false;$("kopya").textContent="Kopyala";$("sonuc").scrollIntoView({block:"nearest"});
 });
 $("kopya").onclick=async()=>{try{await navigator.clipboard.writeText($("metin").textContent);$("kopya").textContent="Kopyalandı"}catch{const r=document.createRange();r.selectNodeContents($("metin"));getSelection().removeAllRanges();getSelection().addRange(r);$("kopya").textContent="Metin seçildi"}};
 ciz();
 
 const KAYNAK=(location.search||document.referrer||"doğrudan").slice(0,200); // reklam mı, arama mı
-const WHATSAPP=""; // ör. "905xxxxxxxxx"; boşsa Telegram kullanılır
+const WHATSAPP="905325566496";
 if(WHATSAPP){
  $("tg").textContent="WhatsApp'tan gönder";
- const t=document.createElement("a");t.href="tel:+"+WHATSAPP;t.textContent="Ara: +"+WHATSAPP;t.style.display="block";document.querySelector("footer").append(t);
 }
 const DEMO=false; // yayında false yap: örnek rakam ve yorumlar kalkar
 if(!DEMO)document.querySelectorAll(".demo").forEach(x=>x.remove());
