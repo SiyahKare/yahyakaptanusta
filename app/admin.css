@@ -1,0 +1,7 @@
+:root{color-scheme:light dark}
+body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16px}
+nav{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.ozet{display:flex;gap:10px;flex-wrap:wrap}.ozet div,article,.ekle{border:1px solid #8886;border-radius:8px;padding:12px}
+.ozet b{display:block;font-size:1.4rem}article,.ekle{margin-top:12px}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select,button{font:inherit;padding:7px}input[type=number]{width:120px}p{margin:4px 0;overflow-wrap:anywhere}
